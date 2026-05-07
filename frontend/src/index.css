@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Leaflet ─────────────────────────────────────────────────────────────── */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  z-index: 0;
+}
+.custom-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* ── Uber-style bottom sheet ─────────────────────────────────────────────── */
+.bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 32px rgba(0,0,0,0.13);
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.bottom-sheet-handle {
+  width: 36px;
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 2px;
+  margin: 10px auto 0;
+}
+
+/* ── Smooth slide-up animation ───────────────────────────────────────────── */
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.slide-up { animation: slideUp 0.32s cubic-bezier(0.32, 0.72, 0, 1) both; }
+
+/* ── Fade in ─────────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.22s ease both; }
+
+/* ── Uber-style pill button ──────────────────────────────────────────────── */
+.uber-btn {
+  @apply w-full bg-black text-white font-bold text-base py-4 rounded-xl
+         active:scale-95 transition-transform duration-100 select-none;
+}
+.uber-btn-outline {
+  @apply w-full bg-white text-black font-bold text-base py-4 rounded-xl border-2 border-black
+         active:scale-95 transition-transform duration-100 select-none;
+}
+
+/* ── Input Uber style ────────────────────────────────────────────────────── */
+.uber-input {
+  @apply w-full bg-[#F6F6F6] text-black font-medium text-sm px-4 py-3.5 rounded-xl
+         border-0 outline-none focus:ring-2 focus:ring-black/10 placeholder-gray-400;
+}
+
+/* ── Map full-screen ─────────────────────────────────────────────────────── */
+.map-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ── Verification screen ─────────────────────────────────────────────────── */
+.verify-screen {
+  @apply min-h-screen bg-white flex flex-col items-center justify-center px-6;
+}
